@@ -38,9 +38,11 @@ Required memory bank files (created during planning phases; `progress.md` and `a
 - `progress.md`
 - `architecture.md`
 
-**Rollback warning:** If the router detects a gap (e.g., `tech-stack.md` is missing but `implementation-plan.md` exists), warn the user that downstream files may be inconsistent and offer to regenerate them.
+**Rollback warning:** If the router detects a gap (e.g., `tech-stack.md` is missing but `implementation-plan.md` exists), warn the user that downstream files may be inconsistent and offer to regenerate them. Similarly, if a phase re-creates an upstream file (e.g., regenerating `prd.md`), warn that all downstream files — `tech-stack.md`, `interface-design.md`, `implementation-plan.md` — are now stale and offer to regenerate them in order.
 
 **After loading the relevant reference, follow its instructions completely, subject to higher-priority system, developer, and user instructions. Do not skip phases.**
+
+**After a phase completes and the user approves, re-evaluate the Router to determine the next phase.** The Router checks what exists in the project — since each phase creates new files, it will match a later row and load the next reference. When the user says "yes" to a "Ready to move to X?" prompt, read the Router table again to determine which reference to load next.
 
 ## Hard Rules
 

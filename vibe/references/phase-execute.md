@@ -15,7 +15,7 @@
 Before any implementation:
 
 1. **Git repo check.** Run `git rev-parse --git-dir 2>/dev/null`. If not a git repo, run `git init` and create a `.gitignore` appropriate for the tech stack.
-2. **Dirty worktree check.** Run `git status --short` and keep this as the baseline. Do not revert, stash, or commit unrelated pre-existing changes. If the current step must edit a file that was already dirty, read it carefully and preserve the user's existing work.
+2. **Dirty worktree check.** Run `git status --short > memory-bank/.git-baseline` to persist the baseline. Do not revert, stash, or commit unrelated pre-existing changes. If the current step must edit a file that was already dirty, read it carefully and preserve the user's existing work.
 3. **Create `progress.md` if missing.** Read `memory-bank/implementation-plan.md` and create one row per planned step using the status `Pending`:
 
 ```markdown
@@ -117,9 +117,14 @@ Generate the test for this step, then run it via Bash. Show the results.
 
 ### Step 7: Commit
 
-Run `git status --short`, compare it with the pre-flight baseline, then stage only files created or modified for the current step, including the memory bank updates from Step 6. Do not use `git add .` when unrelated dirty files exist. If a step edited a file that was already dirty at the baseline, do not commit that whole file automatically unless all changes in it are intended for this step; report the overlap and ask the user how to stage it. Create a git commit with a descriptive message referencing the step number (e.g., "Step 3: implement user authentication flow").
+Read `memory-bank/.git-baseline` to get the pre-flight baseline. Run `git status --short` and compare it with the baseline. Stage only files created or modified for the current step, including the memory bank updates from Step 6. Do not use `git add .` when unrelated dirty files exist. If a step edited a file that was already dirty at the baseline, do not commit that whole file automatically unless all changes in it are intended for this step; report the overlap and ask the user how to stage it. Create a git commit with a descriptive message referencing the step number (e.g., "Step 3: implement user authentication flow").
 
 If commits are disallowed, report that the step is complete but uncommitted.
+
+If the commit fails (e.g., pre-commit hook rejection, merge conflict, no changes to commit):
+- Report the specific error to the user. Do not advance until it is resolved.
+- For hook failures: fix the reported issue, re-stage, and commit again.
+- For "nothing to commit" (no staged changes): the step may have produced no net code changes. Mark the step `Complete` with a note in `progress.md`, update the memory bank, and advance.
 
 ### Step 8: Advance
 
@@ -144,6 +149,6 @@ If the user wants to add a feature after the base implementation is done:
 
 1. Create `memory-bank/feature-{name}.md` with a description and step-by-step instructions (same format as the implementation plan: each step small, each step has a test).
 2. Run the same execution loop (Steps 1-8) for each step in the feature file.
-3. After completing each feature step, update progress.md and architecture.md, then commit.
+3. After completing each feature step, update `progress.md` and `architecture.md`, then commit. In `progress.md`, add rows for feature steps using the step ID format `Feature {name}, Step N` (e.g., `Feature dark-mode, Step 1`). This avoids confusion with the original MVP Step IDs. Rows go below all MVP steps; add a blank line and a `## Feature: {name}` heading if this is the first step of the feature.
 4. Commit messages follow the pattern: "Feature {name}, Step N: {description}".
 5. After a feature is complete, check for more feature files or ask what to build next.
