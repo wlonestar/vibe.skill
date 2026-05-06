@@ -5,7 +5,7 @@
 `memory-bank/` exists with planning files:
 - `prd.md`
 - `tech-stack.md`
-- `interface-design.md` (or legacy `ui-design.md`)
+- `interface-design.md`
 - `implementation-plan.md`
 
 `progress.md` and `architecture.md` may or may not exist yet — they are auto-created if missing.
@@ -15,16 +15,20 @@
 Before any implementation:
 
 1. **Git repo check.** Run `git rev-parse --git-dir 2>/dev/null`. If not a git repo, run `git init` and create a `.gitignore` appropriate for the tech stack.
-2. **Create `progress.md` if missing:**
+2. **Dirty worktree check.** Run `git status --short` and keep this as the baseline. Do not revert, stash, or commit unrelated pre-existing changes. If the current step must edit a file that was already dirty, read it carefully and preserve the user's existing work.
+3. **Create `progress.md` if missing.** Read `memory-bank/implementation-plan.md` and create one row per planned step using the status `Pending`:
 
 ```markdown
 # Progress: {Project Name}
 
 | Step | Description | Status | Date |
 |------|-------------|--------|------|
+| Step 1 | {description} | Pending | |
 ```
 
-3. **Create `architecture.md` if missing:**
+Allowed statuses: `Pending`, `In Progress`, `Complete`, `Blocked`, `Revised`. Treat `Complete` and `Revised` as done; all other statuses are not done.
+
+4. **Create `architecture.md` if missing:**
 
 ```markdown
 # Architecture: {Project Name}
@@ -69,17 +73,17 @@ Read these files:
 - `memory-bank/architecture.md` — understand existing file structure
 - `memory-bank/prd.md` — understand the design context (read only if needed for the current step)
 - `memory-bank/tech-stack.md` — understand the tech choices
-- `memory-bank/interface-design.md` — understand the interface design (read only if needed; fall back to legacy `memory-bank/ui-design.md`)
+- `memory-bank/interface-design.md` — understand the interface design (read only if needed)
 
 ### Step 2: Identify the next step
 
-From the implementation plan, find the first step NOT marked complete in `progress.md`.
+From `progress.md`, find the first planned step whose status is not `Complete` or `Revised`. Use the stable `Step N` ID from `implementation-plan.md`; do not infer completion from free-form text alone.
 
 **If all MVP steps are complete:** Check `memory-bank/` for `feature-*.md` files with uncompleted steps. If found, say "MVP complete. Found pending feature(s): [list filenames]. Which feature should I work on?" and wait for the user's selection. Then read the selected feature file and process its first uncompleted step. If no feature files exist, say "All steps done! Ready to add features?" and stop.
 
 ### Step 3: Plan pass (no code yet)
 
-Mark the current step as `In Progress` in `progress.md`.
+Change the current step's row in `progress.md` to `In Progress`. Do not append a duplicate row.
 
 Describe what you're about to do:
 - What files will be created or modified
@@ -101,7 +105,7 @@ Write the code. Follow these rules:
 Generate the test for this step, then run it via Bash. Show the results.
 
 - **If tests pass:** Proceed to Step 6.
-- **If tests fail:** Diagnose and fix. Re-run. If still failing after 3 attempts, run `git stash` to preserve the work. Report the specific failure and let the user decide: retry from stash (`git stash pop`), or revert to the last commit (`git stash drop`).
+- **If tests fail:** Diagnose and fix. Re-run. If still failing after 3 attempts, mark the step `Blocked`, run `git status --short`, and report the specific failure plus the files changed during the step. Do not run a blanket `git stash`. If the current-step changes can be isolated from pre-existing user changes, offer to stash only those paths; otherwise stop and let the user decide whether to keep, revise, or revert the work.
 
 ### Step 6: Update memory bank
 
@@ -113,7 +117,7 @@ Generate the test for this step, then run it via Bash. Show the results.
 
 ### Step 7: Commit
 
-Create a git commit with a descriptive message referencing the step number (e.g., "Step 3: implement user authentication flow").
+Run `git status --short`, compare it with the pre-flight baseline, then stage only files created or modified for the current step, including the memory bank updates from Step 6. Do not use `git add .` when unrelated dirty files exist. If a step edited a file that was already dirty at the baseline, do not commit that whole file automatically unless all changes in it are intended for this step; report the overlap and ask the user how to stage it. Create a git commit with a descriptive message referencing the step number (e.g., "Step 3: implement user authentication flow").
 
 If commits are disallowed, report that the step is complete but uncommitted.
 
@@ -129,7 +133,7 @@ If the user wants to modify a previously completed step:
 1. Identify which step needs revision and what changed.
 2. Assess impact: which later steps depend on the revised step?
 3. Implement the revision, then re-run tests for the revised step AND all dependent steps.
-4. Update `progress.md` — note the revision with date (e.g., "Step 3: Revised — changed auth to use JWT instead of sessions").
+4. Update `progress.md` — mark the step status as `Revised` with date and a concise description of what changed.
 5. Update `architecture.md` if the file structure changed.
 6. Commit with message: "Revise Step N: {description}".
 7. If dependent steps are broken, fix them in order before advancing.

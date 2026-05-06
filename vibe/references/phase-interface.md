@@ -2,7 +2,7 @@
 
 ## When to use this phase
 
-`memory-bank/prd.md`, `memory-bank/tech-stack.md`, and the AI rules file (`CLAUDE.md` / `AGENTS.md` / `.cursorrules`) exist, but neither `memory-bank/interface-design.md` nor legacy `memory-bank/ui-design.md` exists.
+`memory-bank/prd.md`, `memory-bank/tech-stack.md`, and the AI rules file (`CLAUDE.md` / `AGENTS.md`) exist, but no `memory-bank/interface-design.md` exists.
 
 ## Instructions
 

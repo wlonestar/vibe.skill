@@ -2,11 +2,11 @@
 
 ## When to use this phase
 
-`memory-bank/prd.md`, `memory-bank/tech-stack.md`, and an interface design file (`memory-bank/interface-design.md` or legacy `memory-bank/ui-design.md`) exist, but `memory-bank/implementation-plan.md` does not.
+`memory-bank/prd.md`, `memory-bank/tech-stack.md`, and an interface design file (`memory-bank/interface-design.md`) exist, but `memory-bank/implementation-plan.md` does not.
 
 ## Instructions
 
-Read `memory-bank/prd.md`, `memory-bank/tech-stack.md`, and the interface design file (`memory-bank/interface-design.md`, falling back to legacy `memory-bank/ui-design.md` if needed).
+Read `memory-bank/prd.md`, `memory-bank/tech-stack.md`, and the interface design file (`memory-bank/interface-design.md`).
 
 Create a step-by-step implementation plan with these rules:
 
@@ -15,6 +15,7 @@ Create a step-by-step implementation plan with these rules:
 3. **Focus on MVP first.** Implement the core features from the PRD. Nice-to-haves come later as separate feature files.
 4. **No code in the plan.** Only clear, concrete instructions.
 5. **Logical dependency order.** Each step builds on completed previous steps.
+6. **Stable step IDs.** Use unique numeric labels (`Step 1`, `Step 2`, etc.) because `progress.md` tracks completion by step ID.
 
 ## Output format
 

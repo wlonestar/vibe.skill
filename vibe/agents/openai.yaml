@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Coding"
+  short_description: "PRD-first project workflow with memory bank"
+  default_prompt: "Use $vibe to plan and build this project through PRD, tech stack, interface design, implementation plan, and step-by-step execution."
