@@ -1,6 +1,6 @@
 # Vibe Coding Skill
 
-A `/vibe` command that guides project development through PRD-first planning, phased design, and step-by-step execution with a memory bank. No code until the plan is approved.
+A `vibe` skill/command that guides project development through PRD-first planning, phased design, and step-by-step execution with a memory bank. No code until the plan is approved.
 
 ![Vibe Workflow](vibe-flow.svg)
 
@@ -21,10 +21,10 @@ Phases 0-5 produce only markdown. Code starts in Phase 6.
 ## Usage
 
 ```
-/vibe
+$vibe
 ```
 
-Run it in a project directory. The skill's router detects the current phase from existing files and picks up where you left off — works across sessions and context clears.
+Run it in a project directory. If you install this as a slash command wrapper, use `/vibe` instead. The skill's router detects the current phase from existing files and picks up where you left off — works across sessions and context clears.
 
 ### Execution modes
 

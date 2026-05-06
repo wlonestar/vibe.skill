@@ -61,7 +61,7 @@ Ask: **"Step-by-step or auto mode?"**
 - **Step-by-step:** Confirm before each step, confirm after tests pass. Full control.
 - **Auto:** Implement → test → commit → advance automatically. Pauses only on test failure, steps touching 4+ files, or when all steps are done.
 
-The user can switch modes at any time by saying "switch to auto" or "switch to step-by-step".
+If the user has already chosen a mode in the current session, reuse it. The user can switch modes at any time by saying "switch to auto" or "switch to step-by-step".
 
 ## Execution Loop
 
@@ -81,9 +81,7 @@ From `progress.md`, find the first planned step whose status is not `Complete` o
 
 **If all MVP steps are complete:** Check `memory-bank/` for `feature-*.md` files with uncompleted steps. If found, say "MVP complete. Found pending feature(s): [list filenames]. Which feature should I work on?" and wait for the user's selection. Then read the selected feature file and process its first uncompleted step. If no feature files exist, say "All steps done! Ready to add features?" and stop.
 
-### Step 3: Plan pass (no code yet)
-
-Change the current step's row in `progress.md` to `In Progress`. Do not append a duplicate row.
+### Step 3: Plan pass (no product code yet)
 
 Describe what you're about to do:
 - What files will be created or modified
@@ -92,6 +90,8 @@ Describe what you're about to do:
 
 **Step-by-step mode:** Ask "Ready to proceed?" — wait for confirmation.
 **Auto mode:** Proceed immediately. (If the step touches 4+ files, pause and confirm even in auto mode.)
+
+After confirmation, or immediately in auto mode when no pause is required, change the current step's row in `progress.md` to `In Progress`. Do not append a duplicate row.
 
 ### Step 4: Implement
 

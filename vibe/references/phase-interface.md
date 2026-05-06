@@ -21,7 +21,7 @@ Do not invent a visual UI for projects that do not have one.
 
 For apps and games with a visual interface, also capture:
 
-- **Reference products:** Names and links of existing products that inspire the design. If the user provided screenshots, note the key patterns observed.
+- **Reference products:** Names and links of existing products that inspire the design. Use only user-provided or verified references; do not invent links. If the user provided screenshots, note the key patterns observed.
 - **Visual direction:** One or two words for the overall style (e.g., minimal, playful, corporate, brutalist). Do not dictate exact colors or fonts — those come during implementation.
 - **Responsive strategy:** Which breakpoints matter (mobile-first? desktop-only? both?) and how the layout adapts.
 
@@ -67,7 +67,7 @@ Generate `memory-bank/interface-design.md`:
 
 <!-- Include the following section for UI projects only -->
 ## Visual Reference
-- **Inspired by:** {product names and links}
+- **Inspired by:** {user-provided or verified product names and links, or "None specified"}
 - **Visual direction:** {one or two words for style}
 - **Responsive:** {strategy and key breakpoints}
 ````

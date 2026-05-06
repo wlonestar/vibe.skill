@@ -18,16 +18,16 @@ Check what already exists in the project to determine the current phase:
 3. Check for `CLAUDE.md` (Claude Code), `AGENTS.md` (Codex) in the project root
 4. Treat files that are empty, clearly incomplete, or still contain template placeholders as missing
 
-Dispatch based on what you find:
+Dispatch based on what you find. Apply the first matching row from top to bottom; "has" means the artifact exists and is usable under the missing-file rule above.
 
 | What exists | Phase | Load reference |
 |-------------|-------|----------------|
-| No `memory-bank/` directory at all, and user hasn't described an idea yet | Phase 0: Discover | Load `references/phase-prd.md` |
-| No `memory-bank/`, but user has already described their idea | Phase 1: PRD | Load `references/phase-prd.md` |
-| Has `memory-bank/prd.md` but no `memory-bank/tech-stack.md` | Phase 2: Tech Stack | Load `references/phase-techstack.md` |
+| No `memory-bank/prd.md`, and user hasn't described an idea yet | Phase 0: Discover | Load `references/phase-prd.md` |
+| No `memory-bank/prd.md`, but user has already described their idea | Phase 1: PRD | Load `references/phase-prd.md` |
+| Has PRD but no `memory-bank/tech-stack.md` | Phase 2: Tech Stack | Load `references/phase-techstack.md` |
 | Has PRD + tech stack but no AI rules file (`CLAUDE.md` / `AGENTS.md`) | Phase 3: Rules Init | Load `references/phase-rulesinit.md` |
-| Has rules file but no interface design file (`memory-bank/interface-design.md`) | Phase 4: Interface Design | Load `references/phase-interface.md` |
-| Has interface design but no `memory-bank/implementation-plan.md` | Phase 5: Plan | Load `references/phase-plan.md` |
+| Has PRD + tech stack + rules file but no interface design file (`memory-bank/interface-design.md`) | Phase 4: Interface Design | Load `references/phase-interface.md` |
+| Has PRD + tech stack + rules + interface design but no `memory-bank/implementation-plan.md` | Phase 5: Plan | Load `references/phase-plan.md` |
 | Has PRD + tech stack + rules + interface design + plan | Phase 6: Execute | Load `references/phase-execute.md` |
 
 Required memory bank files (created during planning phases; `progress.md` and `architecture.md` are auto-created on first execution if missing):
